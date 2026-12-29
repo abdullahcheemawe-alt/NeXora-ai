@@ -57,9 +57,6 @@ header{padding:15px 18px;display:flex;align-items:center;justify-content:space-b
 <div class="app">
 <header>
  <div class="brand"><div class="logo">✦</div><div><h2>NeXora AI</h2><small>INTELLIGENCE REDEFINED</small></div></div>
- <button class="provider-trigger" id="providerTrigger" onclick="openSettings()" aria-label="Choose AI provider">
-  <span id="providerLabel">Radox AI</span><span class="caret">⌄</span>
- </button>
  <button class="settings-trigger" id="settingsTrigger" onclick="openSettings()" aria-label="Open settings" title="Settings">⚙</button>
 </header>
 <div id="modelTag">● No model connected</div>
@@ -108,7 +105,8 @@ header{padding:15px 18px;display:flex;align-items:center;justify-content:space-b
 <script>
 const PROVIDERS=[
  {id:"radox",name:"Radox AI",base:"https://radoxai.com/v1",description:"Radox AI compatible API"},
- {id:"openrouter",name:"OpenRouter",base:"https://openrouter.ai/api/v1",description:"Connect to available OpenRouter models"}
+ {id:"openrouter",name:"OpenRouter",base:"https://openrouter.ai/api/v1",description:"Connect to available OpenRouter models"},
+ {id:"custom",name:"Custom API",base:"",description:"Enter your own provider name and compatible API URL"}
 ];
 const $=id=>document.getElementById(id);
 const chat=$("chat");
