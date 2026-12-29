@@ -121,7 +121,7 @@ function activeConfig(){return configs[currentProvider]||{}}
 function saveConfigs(){localStorage.setItem("nexora_provider_configs",JSON.stringify(configs))}
 function applyActiveConfig(){
  const c=activeConfig();apiKey=c.key||"";model=c.model||"";
- $("providerLabel").textContent=c.name||activeProvider().name;
+ const providerLabel=$("providerLabel");if(providerLabel)providerLabel.textContent=c.name||activeProvider().name;
  $("modelTag").textContent=model?"● "+model:"● No model connected";
  $("status").textContent=apiKey?"Saved provider settings · "+(c.name||activeProvider().name):"Choose an AI provider above to connect.";
 }
@@ -185,7 +185,7 @@ async function connectAPI(){
   const previous=activeConfig().model;if(previous)select.value=previous;
   configs[currentProvider]={name,base,key,model:select.value||""};saveConfigs();
   $("apiStatus").textContent="Connected. "+data.data.length+" models loaded. Select one, then tap Use Selected Model.";
-  $("providerLabel").textContent=name;applyActiveConfig();
+  const providerLabel=$("providerLabel");if(providerLabel)providerLabel.textContent=name;applyActiveConfig();
  }catch(e){$("apiStatus").textContent="Connection failed: "+e.message+" · Check the key, URL, provider quota and browser CORS support."}
  finally{btn.disabled=false;btn.textContent="Connect & Load Models"}
 }
