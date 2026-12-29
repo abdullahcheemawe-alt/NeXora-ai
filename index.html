@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1110">
+<title>NeXora AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#0b1110;color:#edf5f0;
+ font-family:Inter,Arial,sans-serif;
+ min-height:100vh
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{max-width:850px;margin:auto;height:100dvh;display:flex;flex-direction:column}
+header{
+ padding:17px 20px;display:flex;align-items:center;
+ justify-content:space-between;border-bottom:1px solid #24332d
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+ width:43px;height:43px;border-radius:15px;
+ background:linear-gradient(135deg,#55e6a5,#168b64);
+ display:grid;place-items:center;color:#062219;font-size:22px
+}
+.brand h2{margin:0;font-size:21px}
+.brand small{color:#55e6a5;letter-spacing:2px;font-size:9px}
+.iconbtn{
+ background:#19251f;border:1px solid #30443a;
+ color:#d9eee3;border-radius:13px;padding:12px
+}
+#modelTag{padding:10px 17px;color:#55e6a5;font-size:12px}
+#chat{
+ flex:1;overflow:auto;padding:18px 16px 30px;
+ display:flex;flex-direction:column;gap:15px
+}
+.welcome{text-align:center;margin:auto 0}
+.welcome .star{font-size:42px;color:#55e6a5}
+.welcome h1{font-size:27px;margin:10px 0}
+.welcome p{color:#8d9e94;font-size:13px;line-height:1.6}
+.suggestions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:25px}
+.suggestion{
+ text-align:left;padding:15px;background:#15211b;
+ border:1px solid #2b4035;border-radius:15px;color:#dcebe2
+}
+.suggestion small{display:block;color:#8b9c91;margin-top:6px}
+.message{
+ max-width:90%;padding:14px 16px;border-radius:17px;
+ line-height:1.65;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere
+}
+.user{align-self:flex-end;background:#1d4b38}
+.ai{align-self:flex-start;background:#19251f;border:1px solid #2c3c33}
+.msgname{font-size:10px;color:#55e6a5;margin-bottom:7px;font-weight:bold}
+#bottom{padding:12px 15px 18px;background:#101a15;border-top:1px solid #24332d}
+#status{font-size:11px;color:#8fa397;margin:0 3px 10px}
+.inputrow{display:flex;gap:9px}
+#prompt{
+ flex:1;min-width:0;resize:none;max-height:110px;
+ background:#1c2a22;border:1px solid #34483b;border-radius:17px;
+ padding:15px;color:white;outline:none
+}
+#prompt:focus{border-color:#55e6a5}
+#send{
+ width:51px;border:0;border-radius:16px;
+ background:#55e6a5;color:#092319;font-size:22px
+}
+.actions{display:flex;gap:8px;margin-top:10px}
+.actions button{
+ border:1px solid #304137;background:#17221c;color:#9bb0a2;
+ padding:8px 12px;border-radius:10px;font-size:11px
+}
+.overlay{
+ display:none;position:fixed;inset:0;background:#000b;
+ align-items:center;justify-content:center;padding:16px;z-index:5
+}
+.modal{
+ width:100%;max-width:440px;background:#121d17;
+ border:1px solid #34483b;border-radius:22px;padding:22px
+}
+.modal h2{margin:0 0 5px}
+.muted{color:#91a397;font-size:12px;line-height:1.5}
+.modal label{display:block;font-size:12px;margin:17px 0 8px}
+.field{
+ width:100%;padding:14px;border-radius:12px;
+ background:#1c2a22;border:1px solid #34483b;color:white;outline:none
+}
+.primary{
+ width:100%;padding:14px;border:0;border-radius:12px;
+ background:#55e6a5;color:#082319;font-weight:bold;margin-top:15px
+}
+.secondary{
+ width:100%;padding:12px;border:1px solid #34483b;
+ background:#1b2820;color:white;border-radius:12px;margin-top:9px
+}
+select option{background:#17231c}
+@media(max-width:420px){
+ .welcome h1{font-size:23px}
+ .suggestion{padding:12px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand">
+  <div class="logo">✦</div>
+  <div><h2>NeXora AI</h2><small>INTELLIGENCE REDEFINED</small></div>
+ </div>
+ <button class="iconbtn" onclick="openSettings()">⚙ Settings</button>
+</header>
+
+<div id="modelTag">● No model connected</div>
+<main id="chat">
+ <div class="welcome" id="welcome">
+  <div class="star">✦</div>
+  <h1>What can I help you create?</h1>
+  <p>Your AI assistant for coding, creativity and ideas.</p>
+  <div class="suggestions">
+   <button class="suggestion" onclick="suggest('Help me build a 3D game')">🎮 Build a game<small>Explore game development</small></button>
+   <button class="suggestion" onclick="suggest('Write a JavaScript program')">⌘ Write code<small>Create something new</small></button>
+   <button class="suggestion" onclick="suggest('Teach me something interesting')">✧ Learn something<small>Explore new knowledge</small></button>
+   <button class="suggestion" onclick="suggest('Give me a creative website idea')">◇ New ideas<small>Think beyond limits</small></button>
+  </div>
+ </div>
+</main>
+
+<div id="bottom">
+ <p id="status">Connect your Radox AI API key in Settings.</p>
+ <div class="inputrow">
+  <textarea id="prompt" rows="1" placeholder="Message NeXora AI..."></textarea>
+  <button id="send" onclick="sendMessage()">↑</button>
+ </div>
+ <div class="actions">
+  <button onclick="newChat()">＋ New Chat</button>
+  <button onclick="clearHistory()">Clear History</button>
+ </div>
+</div>
+</div>
+
+<div class="overlay" id="settings">
+ <div class="modal">
+  <h2>API Configuration</h2>
+  <p class="muted">Connect your Radox AI account.</p>
+  <label>API Provider</label>
+  <input class="field" value="Radox AI" disabled>
+  <label>API Key</label>
+  <input class="field" id="apiKey" type="password" placeholder="Enter your API key">
+  <label>Choose Model</label>
+  <select class="field" id="models">
+   <option value="">Connect to load models</option>
+  </select>
+  <button class="primary" id="connectBtn" onclick="connectAPI()">Save & Connect</button>
+  <button class="secondary" onclick="activateModel()">Use Selected Model</button>
+  <button class="secondary" onclick="closeSettings()">Close</button>
+  <p class="muted" id="apiStatus">API endpoint: https://radoxai.com/v1</p>
+ </div>
+</div>
+
+<script>
+const API="https://radoxai.com/v1";
+let apiKey=localStorage.getItem("nexora_key")||"";
+let model=localStorage.getItem("nexora_model")||"";
+let messages=[];
+let busy=false;
+
+const $=id=>document.getElementById(id);
+const chat=$("chat");
+
+function openSettings(){
+ $("apiKey").value=apiKey;
+ $("settings").style.display="flex";
+ if(model) $("modelTag").textContent="● "+model;
+}
+function closeSettings(){ $("settings").style.display="none"; }
+
+async function connectAPI(){
+ const key=$("apiKey").value.trim();
+ if(!key){$("apiStatus").textContent="Please enter your API key.";return;}
+ const btn=$("connectBtn");
+ btn.disabled=true;btn.textContent="Connecting...";
+ $("apiStatus").textContent="Checking API connection...";
+ try{
+  const res=await fetch(API+"/models",{
+   headers:{Authorization:"Bearer "+key,Accept:"application/json"}
+  });
+  if(!res.ok) throw new Error("HTTP "+res.status+": "+await res.text());
+  const data=await res.json();
+  if(!Array.isArray(data.data)) throw new Error("Unexpected models response");
+  apiKey=key;
+  localStorage.setItem("nexora_key",key);
+  const select=$("models");
+  select.innerHTML="";
+  data.data.forEach(item=>{
+   if(!item.id)return;
+   const op=document.createElement("option");
+   op.value=item.id;op.textContent=item.id;
+   select.appendChild(op);
+  });
+  if(model) select.value=model;
+  $("apiStatus").textContent="Connected! "+data.data.length+" models loaded.";
+  $("status").textContent="API connected. Select a model to start.";
+ }catch(e){
+  $("apiStatus").textContent="Connection failed: "+e.message;
+ }finally{
+  btn.disabled=false;btn.textContent="Save & Connect";
+ }
+}
+
+function activateModel(){
+ const selected=$("models").value;
+ if(!selected){$("apiStatus").textContent="Load models and select one first.";return;}
+ model=selected;
+ localStorage.setItem("nexora_model",model);
+ $("modelTag").textContent="● "+model;
+ $("status").textContent="Connected · "+model;
+ closeSettings();
+}
+
+function suggest(value){$("prompt").value=value;$("prompt").focus();}
+
+function addMessage(role,content){
+ $("welcome")?.remove();
+ const box=document.createElement("div");
+ box.className="message "+(role==="user"?"user":"ai");
+ const name=document.createElement("div");
+ name.className="msgname";
+ name.textContent=role==="user"?"YOU":"NEXORA AI";
+ const body=document.createElement("div");
+ body.textContent=content;
+ box.append(name,body);
+ chat.appendChild(box);
+ chat.scrollTop=chat.scrollHeight;
+}
+
+async function sendMessage(){
+ if(busy)return;
+ const input=$("prompt");
+ const text=input.value.trim();
+ if(!text)return;
+ if(!apiKey||!model){
+ $("status").textContent="Please configure your API key and model in Settings.";
+ openSettings();return;
+ }
+ input.value="";
+ addMessage("user",text);
+ messages.push({role:"user",content:text});
+ busy=true;$("send").disabled=true;
+ $("status").textContent="NeXora is thinking...";
+ try{
+  const res=await fetch(API+"/chat/completions",{
+   method:"POST",
+   headers:{
+    "Authorization":"Bearer "+apiKey,
+    "Content-Type":"application/json"
+   },
+   body:JSON.stringify({
+    model:model,
+    messages:messages,
+    stream:false
+   })
+  });
+  const data=await res.json();
+  if(!res.ok)throw new Error(data.error?.message||"HTTP "+res.status);
+  const answer=data.choices?.[0]?.message?.content;
+  if(!answer)throw new Error("No response received from model.");
+  messages.push({role:"assistant",content:answer});
+  addMessage("assistant",answer);
+  $("status").textContent="Ready · "+model;
+ }catch(e){
+  addMessage("assistant","Error: "+e.message);
+  messages.pop();
+  $("status").textContent="Request failed. Check API configuration.";
+ }finally{
+  busy=false;$("send").disabled=false;
+  input.focus();
+ }
+}
+
+function newChat(){
+ messages=[];
+ chat.innerHTML="";
+ const w=document.createElement("div");
+ w.className="welcome";
+ w.innerHTML='<div class="star">✦</div><h1>What can I help you create?</h1><p>Your AI assistant for coding, creativity and ideas.</p>';
+ chat.appendChild(w);
+ $("status").textContent="New conversation started.";
+}
+
+function clearHistory(){newChat();}
+
+$("prompt").addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage();}
+});
+
+if(apiKey)$("status").textContent="Saved API key · Open Settings to load models.";
+if(model)$("modelTag").textContent="● "+model;
+</script>
+</body>
+</html>
