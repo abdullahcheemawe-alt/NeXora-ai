@@ -15,6 +15,7 @@ header{padding:15px 18px;display:flex;align-items:center;justify-content:space-b
 .logo{width:42px;height:42px;flex:none;border-radius:14px;background:linear-gradient(135deg,#55e6a5,#168b64);display:grid;place-items:center;color:#062219;font-size:22px}
 .brand h2{margin:0;font-size:20px}.brand small{color:#55e6a5;letter-spacing:2px;font-size:9px}
 .provider-trigger{display:flex;align-items:center;gap:10px;max-width:52%;padding:10px 13px;border:1px solid #355344;border-radius:13px;background:#17251d;color:#dff7e9}
+.settings-trigger{width:42px;height:42px;flex:none;display:grid;place-items:center;border:1px solid #355344;border-radius:13px;background:#17251d;color:#55e6a5;font-size:20px}.settings-trigger:focus-visible,.provider-trigger:focus-visible{outline:2px solid #55e6a5;outline-offset:3px}
 .provider-trigger span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
 .caret{color:#55e6a5;font-size:16px}
 #modelTag{padding:10px 17px;color:#55e6a5;font-size:12px;overflow-wrap:anywhere}
@@ -49,7 +50,7 @@ header{padding:15px 18px;display:flex;align-items:center;justify-content:space-b
 .primary{width:100%;padding:14px;border:0;border-radius:12px;background:#55e6a5;color:#082319;font-weight:bold;margin-top:15px}
 .secondary{width:100%;padding:12px;border:1px solid #34483b;background:#1b2820;color:white;border-radius:12px;margin-top:9px}
 #apiStatus{overflow-wrap:anywhere}
-@media(max-width:420px){.welcome h1{font-size:23px}.suggestion{padding:12px}.brand h2{font-size:18px}.provider-trigger{padding:9px 10px}}
+@media(max-width:420px){.welcome h1{font-size:23px}.suggestion{padding:12px}.brand h2{font-size:18px}.provider-trigger{padding:9px 10px}.settings-trigger{width:40px;height:40px}}
 </style>
 </head>
 <body>
@@ -59,6 +60,7 @@ header{padding:15px 18px;display:flex;align-items:center;justify-content:space-b
  <button class="provider-trigger" id="providerTrigger" onclick="openSettings()" aria-label="Choose AI provider">
   <span id="providerLabel">Radox AI</span><span class="caret">⌄</span>
  </button>
+ <button class="settings-trigger" id="settingsTrigger" onclick="openSettings()" aria-label="Open settings" title="Settings">⚙</button>
 </header>
 <div id="modelTag">● No model connected</div>
 <main id="chat">
@@ -82,8 +84,8 @@ header{padding:15px 18px;display:flex;align-items:center;justify-content:space-b
 
 <div class="overlay" id="settings" onclick="overlayClose(event)">
  <div class="modal">
-  <div class="modal-head"><h2>Connect an AI provider</h2><button class="close" onclick="closeSettings()">✕</button></div>
-  <p class="muted">Search for a provider, select it, then add its API key.</p>
+  <div class="modal-head"><h2>Settings &amp; AI Providers</h2><button class="close" onclick="closeSettings()">✕</button></div>
+  <p class="muted">All settings are available here. Search and choose a provider, configure its API URL and key, load models, then select the model you want to use.</p>
   <label for="providerSearch">Search providers</label>
   <input class="field" id="providerSearch" type="search" placeholder="Search e.g. OpenRouter" oninput="renderProviders()">
   <div class="provider-list" id="providerList"></div>
