@@ -108,12 +108,12 @@ header{padding:15px 18px;display:flex;align-items:center;justify-content:space-b
 <script>
 const PROVIDERS=[
  {id:"radox",name:"Radox AI",base:"https://radoxai.com/v1",description:"Radox AI compatible API"},
- {id:"openrouter",name:"OpenRouter",base:"https://openrouter.ai/api/v1",description:"Connect to available OpenRouter models"},
- {id:"custom",name:"Custom API",base:"",description:"Enter your own provider name and compatible API URL"}
+ {id:"openrouter",name:"OpenRouter",base:"https://openrouter.ai/api/v1",description:"Connect to available OpenRouter models"}
 ];
 const $=id=>document.getElementById(id);
 const chat=$("chat");
 let currentProvider=localStorage.getItem("nexora_provider")||"radox";
+if(currentProvider==="custom"){currentProvider="radox";localStorage.setItem("nexora_provider","radox");}
 let configs=readConfigs();
 let apiKey="",model="",messages=[],busy=false;
 
